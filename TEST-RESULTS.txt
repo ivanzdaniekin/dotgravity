@@ -1,0 +1,14 @@
+DotGravity 1.1.1 — 28 December 2026
+Mac: Apple Silicon; macOS 27.3. Target macOS 14+.
+Universal Mach-O: x86_64 arm64, ad-hoc signed, not Apple-notarized.
+PASS: native arm64 and x86_64 via installed Rosetta, each:
+- base tests and 68 additional local store, safety, layout, receipt and schedule tests
+- metadata roundtrip, legacy fallback, sidecar preference, date-clear tombstone, fail-closed, URL rejection
+- 17 scenario and indicator tests, including precise 120-second threshold
+- 6 group mappings and mini geometry
+PASS: isolated old 1.1 CLI parser wrote an ordinary schema-2 update after a new scheduled task; calendar date, label and historical receipt were unchanged.
+PASS: Apple Silicon isolated QA window displayed fresh verified receipt, CLI-assigned date and caption in calendar; task inspector correctly cleared date; calendar no longer showed it.
+PASS: optional portable hook parser tests, no live hook migration.
+PASS: avatar and icon byte hashes identical to 1.1.
+Not verified: physical Intel Mac; other macOS releases. Windows is out of scope.
+Public package: per-user restrictions belong in the owner’s own instructions, not the shared app. Generic template validation is retained.
