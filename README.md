@@ -12,7 +12,7 @@ Your tasks and projects at a glance.
 
 SHA-256: `ccf695e61e7d6116d1c89dcaea38e5369b4867a469ed9f6316cd9702aec32be7`
 
-**Experimental release • macOS Universal.** [Previous 1.0 release](https://github.com/ivanzdaniekin/dotgravity/releases/tag/v1.0.0) is retained for rollback.
+**Experimental release • macOS Universal.** Only the current release is available for download. Existing legacy integrations can keep their locally installed, verified CLI.
 
 [Quick installation guide](00-START-HERE.txt) · [Optional Dot instructions](DOT_INSTRUCTIONS.txt) · [Test results](TEST-RESULTS.txt). Use the ready-to-install release ZIP above, not GitHub's automatic source archive.
 
