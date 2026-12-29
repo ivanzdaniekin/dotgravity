@@ -1,14 +1,16 @@
-DotGravity 1.1.1 — 28 December 2026
-Mac: Apple Silicon; macOS 27.3. Target macOS 14+.
-Universal Mach-O: x86_64 arm64, ad-hoc signed, not Apple-notarized.
-PASS: native arm64 and x86_64 via installed Rosetta, each:
-- base tests and 68 additional local store, safety, layout, receipt and schedule tests
+DotGravity 1.2.5 — 29 December 2026
+Universal build for macOS 14+: arm64 and x86_64, ad-hoc signed, not Apple-notarized.
+PASS: native Apple Silicon and x86_64 via installed Rosetta, each:
+- base tests and 73 additional local store, safety, layout, receipt, schedule and project rename tests
 - metadata roundtrip, legacy fallback, sidecar preference, date-clear tombstone, fail-closed, URL rejection
-- 17 scenario and indicator tests, including precise 120-second threshold
-- 6 group mappings and mini geometry
-PASS: isolated old 1.1 CLI parser wrote an ordinary schema-2 update after a new scheduled task; calendar date, label and historical receipt were unchanged.
-PASS: Apple Silicon isolated QA window displayed fresh verified receipt, CLI-assigned date and caption in calendar; task inspector correctly cleared date; calendar no longer showed it.
-PASS: optional portable hook parser tests, no live hook migration.
-PASS: avatar and icon byte hashes identical to 1.1.
-Not verified: physical Intel Mac; other macOS releases. Windows is out of scope.
-Public package: per-user restrictions belong in the owner’s own instructions, not the shared app. Generic template validation is retained.
+- 17 scenario and indicator tests
+- 45 program approval, isolation, identity, process and journal tests
+- 25 scheduler tests (local receipt, dates, freshness, privacy, integrity and rejection)
+- 13 native drag motion and same-side placement tests
+- 6 task group mappings and mini geometry
+PASS: earlier local 1.2.5 QA exercised project rename without a folder and through the map with five tasks; no links lost.
+PASS: actual app launch and ordinary close were tested in prior local 1.2.x builds; no live jobs are automatically executed.
+PASS: avatar and icon byte hashes identical to 1.1.1.
+Not verified: physical Intel Mac, all supported macOS releases or a physical two-finger gesture. Windows not supported.
+Public distribution excludes owner-specific project names and one-time personal migration. Schema-2 compatibility is preserved.
+PASS: optional portable hook parser and setup preview; no live hook migration.

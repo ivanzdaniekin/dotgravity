@@ -1,25 +1,25 @@
-DOTGRAVITY 1.1.1 | ПЕРВЫЙ ЗАПУСК
+DOTGRAVITY 1.2.5 | ПЕРВЫЙ ЗАПУСК
 Экспериментальная сборка для macOS 14+ (Intel и Apple Silicon).
-Актуальный релиз: https://github.com/ivanzdaniekin/dotgravity/releases/tag/v1.1.1
+Актуальный релиз: https://github.com/ivanzdaniekin/dotgravity/releases/tag/v1.2.5
 Это независимый бесплатный
 некоммерческий проект, не официальный продукт OpenAI.
 
 1. Прочитайте NOTICE.txt и SECURITY.md. Получите ZIP релиза и его
    отдельный файл .sha256 от доверенного отправителя. В Терминале,
    находясь в папке с двумя файлами, выполните:
-      shasum -a 256 -c DotGravity-1.1.1-macOS-universal.zip.sha256
+      shasum -a 256 -c DotGravity-1.2.5-macOS-universal.zip.sha256
    Продолжайте только при OK. Контрольная сумма и ad-hoc подпись
    не удостоверяют личность издателя. Сборка не нотарифицирована Apple.
-2. Распакуйте через Finder. Перенесите только DotGravity 1.1.1.app
+2. Распакуйте через Finder. Перенесите только DotGravity 1.2.5.app
    в «Программы», не заменяя прежние сборки. Проверьте:
-      codesign --verify --strict --verbose=2 "/Applications/DotGravity 1.1.1.app"
+      codesign --verify --strict --verbose=2 "/Applications/DotGravity 1.2.5.app"
    При предупреждении macOS сначала убедитесь, что доверяете источнику.
    Не отключайте Gatekeeper/SIP/защиту браузера. См. INSTALL.md.
-3. Откройте приложение. Оно не исполняет задачи и не читает чаты,
+3. Откройте приложение. Оно не исполняет задачи ассистента и не читает чаты,
    хранит локальные карточки, проекты, статусы и календарь.
    Никакой отдельный аккаунт или API-ключ для панели не нужны.
 4. Для новой установки: в Терминале выполните:
-      BIN="/Applications/DotGravity 1.1.1.app/Contents/MacOS/DotGravity"
+      BIN="/Applications/DotGravity 1.2.5.app/Contents/MacOS/DotGravity"
       "$BIN" --cli help
       "$BIN" --cli self-test
       "$BIN" --cli verify
@@ -40,3 +40,8 @@ DOTGRAVITY 1.1.1 | ПЕРВЫЙ ЗАПУСК
    Это не подтверждение результата задачи и не соединение с ChatGPT.
 7. Полная инструкция: INSTALL.md, CODEX.md (только для желающих
    подключить проектные локальные хуки), SECURITY.md.
+
+8. Новое: программы открываются вручную после подтверждения.
+   Изменить имя проекта можно независимо от выбранной папки.
+   Календарь может показывать локальный снимок планировщика,
+   но не запрашивает сервис и не исполняет задания.

@@ -4,7 +4,7 @@
 
 1. Запустите DotGravity и создайте проект через CLI с уникальным ID. Например:
    ```bash
-   BIN="/Applications/DotGravity 1.1.1.app/Contents/MacOS/DotGravity"
+   BIN="/Applications/DotGravity 1.2.5.app/Contents/MacOS/DotGravity"
    "$BIN" --cli project demo "Мой проект" --path "/полный/путь/к/проекту"
    ```
 2. Из распакованного архива проверьте адаптер:
@@ -13,7 +13,7 @@
    ```
 3. Покажите будущую конфигурацию без изменения файлов:
    ```bash
-   /usr/bin/python3 codex/setup.py --root "/полный/путь/к/проекту" --project demo --app "/Applications/DotGravity 1.1.1.app"
+   /usr/bin/python3 codex/setup.py --root "/полный/путь/к/проекту" --project demo --app "/Applications/DotGravity 1.2.5.app"
    ```
 4. После проверки собственного пути и ID добавьте `--apply`. Мастер создаёт только проектную конфигурацию .codex/hooks.json, не меняет глобальные настройки, не перезаписывает существующий hooks.json. Если уже есть хуки, остановитесь и согласуйте ручное объединение.
 5. Откройте Codex именно в этой папке:

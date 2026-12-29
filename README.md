@@ -1,4 +1,4 @@
-# DotGravity 1.1.1
+# DotGravity 1.2.5
 
 <img src="assets/DotGravityAvatar.png" alt="DotGravity icon" width="100">
 
@@ -6,19 +6,26 @@
 
 Your tasks and projects at a glance.
 
-[![Download DotGravity 1.1.1](https://img.shields.io/badge/Download-DotGravity%201.1.1-FF5733?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ivanzdaniekin/dotgravity/releases/download/v1.1.1/DotGravity-1.1.1-macOS-universal.zip)
+[![Download DotGravity 1.2.5](https://img.shields.io/badge/Download-DotGravity%201.2.5-FF5733?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ivanzdaniekin/dotgravity/releases/download/v1.2.5/DotGravity-1.2.5-macOS-universal.zip)
 
-**[Download ZIP](https://github.com/ivanzdaniekin/dotgravity/releases/download/v1.1.1/DotGravity-1.1.1-macOS-universal.zip)** · [SHA-256 checksum](https://github.com/ivanzdaniekin/dotgravity/releases/download/v1.1.1/DotGravity-1.1.1-macOS-universal.zip.sha256) · [Release notes](https://github.com/ivanzdaniekin/dotgravity/releases/tag/v1.1.1)
+**[Download ZIP](https://github.com/ivanzdaniekin/dotgravity/releases/download/v1.2.5/DotGravity-1.2.5-macOS-universal.zip)** · [SHA-256 checksum](https://github.com/ivanzdaniekin/dotgravity/releases/download/v1.2.5/DotGravity-1.2.5-macOS-universal.zip.sha256) · [Release notes](https://github.com/ivanzdaniekin/dotgravity/releases/tag/v1.2.5)
 
-SHA-256: `ccf695e61e7d6116d1c89dcaea38e5369b4867a469ed9f6316cd9702aec32be7`
+SHA-256: `348b267fb115ec3fd514ac4c45d3c3e5bbf1367b02d4de2c910052ca40739acf`
 
 **Experimental release • macOS Universal.** Only the current release is available for download. Existing legacy integrations can keep their locally installed, verified CLI.
 
 [Quick installation guide](00-START-HERE.txt) · [Optional Dot instructions](DOT_INSTRUCTIONS.txt) · [Test results](TEST-RESULTS.txt). Use the ready-to-install release ZIP above, not GitHub's automatic source archive.
 
-DotGravity is a free, independent, non-commercial local macOS dashboard for tasks and projects. It does not execute tasks or read private conversations automatically.
+DotGravity is a free, independent, non-commercial local macOS dashboard for tasks and projects. It does not execute assistant tasks or read private conversations automatically. It can manually open approved local programs.
 
-## What's new in 1.1.1
+## What's new in 1.2.5
+
+- **Local app dashboard:** add a trusted macOS app or a supported native executable, see its observed process state, open or launch it manually; stop only through the supported, confirmed action. Remove a profile without deleting the actual app. Shells, interpreters, scripts and generic commands are intentionally not supported.
+- **Scheduler mirror:** an authorized assistant may pass minimal, confirmed schedule metadata via the local CLI. The calendar shows the snapshot time and next run; a stale snapshot is not a live connection. DotGravity cannot contact the scheduler or run a scheduled job.
+- **Card dragging:** native mouse/trackpad drag handling and stable horizontal/vertical placement. Occupied target halves expand rather than overlapping cards. Physical two-finger gesture testing is not independently verified.
+- **Project rename:** edit a project's name in Projects or Project Map even if no folder is assigned. Folder, project ID, task links and history stay unchanged.
+
+## From 1.1.1: confirmed task storage and local calendar
 
 - **Write receipt:** the new local CLI returns JSON containing `verified:true` only after a successful read-back of the committed record. This proves storage, not work completion. Evidence of completion remains a separate claim supplied by the executor.
 - **Last confirmed local write:** the header highlights a confirmed write for up to 120 seconds, then displays its timestamp. It is not a heartbeat, ChatGPT connection or hardware/service availability check.
@@ -37,7 +44,7 @@ The legacy CLI and hooks stay in place. They continue to update schema-2 tasks, 
 - **Project map:** click the map icon to expand existing project branches, inspect tasks and open the associated folder.
 - **Tool indicators:** view tools reported on running/review cards and stale/verification claims. This is not evidence that the remote service or process is connected.
 
-All 1.0 task data and the pinned legacy CLI remain compatible. New dates and write receipts use local supplemental storage; results and templates use local app preferences. Keep separate backups of these data, not only the schema-2 database snapshot.
+Existing schema-2 task data and compatible pinned legacy CLIs remain usable. New dates and write receipts use local supplemental storage; results and templates use local app preferences. Keep separate backups of these data, not only the schema-2 database snapshot.
 
 ## Quick start (English)
 
@@ -47,23 +54,23 @@ All 1.0 task data and the pinned legacy CLI remain compatible. New dates and wri
 2. Open Terminal in that folder, then verify the download:
 
    ```bash
-   shasum -a 256 -c DotGravity-1.1.1-macOS-universal.zip.sha256
+   shasum -a 256 -c DotGravity-1.2.5-macOS-universal.zip.sha256
    ```
 
    Continue only if the result is `OK`.
-3. Extract the ZIP and move `DotGravity 1.1.1.app` into Applications. Check its local signature:
+3. Extract the ZIP and move `DotGravity 1.2.5.app` into Applications. Check its local signature:
 
    ```bash
-   codesign --verify --strict --verbose=2 "/Applications/DotGravity 1.1.1.app"
+   codesign --verify --strict --verbose=2 "/Applications/DotGravity 1.2.5.app"
    ```
 
 4. Open DotGravity. It is ad hoc signed, **not Apple-notarized**, so macOS may warn you. Only consider [Apple's app-specific approval](https://support.apple.com/en-us/102445) after verifying the download and trusting its origin. Do not disable Gatekeeper or SIP. A matching checksum does not authenticate the publisher.
-5. Click the folder icon, choose **Новый проект** (New project), then **Выбрать папку** (Choose folder). Click a card for details, drag the top handle to move it, or right-click/use `⋯` for actions. The original interface is in Russian.
+5. Click the folder icon, choose **Новый проект** (New project), then optionally **Выбрать папку** (Choose folder). Use **Переименовать** (Rename) even without a folder. Click a card for details, drag the top handle to move it, or right-click/use `⋯` for actions. The original interface is in Russian.
 
 For a new installation, here's an optional synthetic local demo card. On an existing installation use a new unique ID, not an existing project/task. No appointment or task is started:
 
 ```bash
-BIN="/Applications/DotGravity 1.1.1.app/Contents/MacOS/DotGravity"
+BIN="/Applications/DotGravity 1.2.5.app/Contents/MacOS/DotGravity"
 "$BIN" --cli project demo "Demo project"
 "$BIN" --cli task demo-task "Demo task" waiting --project demo --progress unknown --detail "Local display-only demo"
 ```
@@ -80,10 +87,10 @@ The app continues to use the compatible schema-2 data directory `~/Library/Appli
 
 ## О приложении
 
-DotGravity 1.1.1 — локальная панель задач для macOS со всеми улучшениями DotGravity 1.0 и Dotster 1.5, с семью новыми возможностями. Сценарии, календарь и результаты доступны вручную; календарь также принимает явно назначенные даты через CLI. Локальные подтверждения записи отображаются отдельно от результата задачи. Персонаж не изменён. В одном окне отображаются задачи, проекты, статусы, этапы и история. Карточки можно открывать, перемещать, закреплять, удалять с восстановлением; при добавлении новых карточек раскладка автоматически уплотняется. Приложение не исполняет задачи и не отправляет личные данные в сеть.
+DotGravity 1.2.5 — локальная панель задач и программ для macOS: запуск разрешённых программ вручную, отображение снимка планировщика, свободное перетаскивание и переименование проектов без папки. Обычные функции и совместимость со схемой 2 сохранены. Сценарии, календарь и результаты доступны вручную; календарь также принимает явно назначенные даты через CLI. Локальные подтверждения записи отображаются отдельно от результата задачи. Персонаж не изменён. В одном окне отображаются задачи, проекты, статусы, этапы и история. Карточки можно открывать, перемещать, закреплять, удалять с восстановлением; при добавлении новых карточек раскладка автоматически уплотняется. Приложение не исполняет задачи ассистента, не отправляет личные данные в сеть и не запускает отложенные задачи. Внешние приложения могут самостоятельно работать с сетью.
 
 ### Комплектация
-- DotGravity 1.1.1.app — универсальное приложение для Intel и Apple Silicon.
+- DotGravity 1.2.5.app — универсальное приложение для Intel и Apple Silicon.
 - 00-START-HERE.txt, DOT_INSTRUCTIONS.txt — безопасное подключение ассистента только после явного согласия пользователя.
 - INSTALL.md — установка, первый запуск, проверка и откат.
 - CHANGELOG.md — история улучшений прежних выпусков Dotster и DotGravity.
